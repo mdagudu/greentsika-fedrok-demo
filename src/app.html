@@ -29,7 +29,7 @@ select,input[type=text]{min-height:44px;padding:8px 10px;border-radius:10px;bord
 header.top{background:var(--green);color:#fff}
 header.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
 .brand{display:flex;align-items:center;gap:10px;font:800 22px Outfit,sans-serif;color:#fff;text-decoration:none}
-.brand small{font:500 14px Inter,sans-serif;opacity:.8}
+.gchip{background:#fff;border-radius:10px;padding:5px 10px;display:inline-flex;margin-inline-start:6px}.gchip img{height:28px;display:block}
 nav.tabs{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
 nav.tabs a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 nav.tabs a[aria-current=page]{background:rgba(255,255,255,.16)}
@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--mute);font-si
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#upload"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7941d"/><stop offset="1" stop-color="#e2302a"/></linearGradient></defs><circle cx="20" cy="20" r="17" fill="none" stroke="url(#fg)" stroke-width="5"/><path d="M15 28V12h11M15 20h8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>FEDROK <small>× Greentsika</small></a>
+  <a class="brand" href="#upload"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7941d"/><stop offset="1" stop-color="#e2302a"/></linearGradient></defs><circle cx="20" cy="20" r="17" fill="none" stroke="url(#fg)" stroke-width="5"/><path d="M15 28V12h11M15 20h8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>FEDROK <span class="gchip"><img src="__GLOGO__" alt="Greentsika"></span></a>
   <nav class="tabs" aria-label="Sections">
     <a href="#upload" data-v="upload" data-t="navAnchor">Upload and anchor</a>
     <a href="#report" data-v="report" data-t="navReport">Report</a>
@@ -251,6 +251,7 @@ const C = FedrokCore;
 const CFG = window.FEDROK_CONFIG || {};
 const PUBLIC_BASE = CFG.publicBase || '/*ARTIFACT_URL*/';
 const SAMPLES = /*SAMPLES*/;
+const GLOGO = '__GLOGO__';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = { get(k, d) { try { const v = localStorage.getItem('fdk-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('fdk-' + k, JSON.stringify(v)); } catch (e) { } } };
@@ -532,7 +533,7 @@ function drawReport() {
   const url = verifyUrl(REC.ref);
   const status = REC.sample ? L.stSample : demo ? L.stDemo : L.stOk;
   $('#sheet').innerHTML = `<div class="pad">
-   <div class="hd"><div class="flogo">${logos.f ? `<img src="${esc(logos.f)}" alt="Fedrok">` : FLOGO + 'FEDROK'}</div><div class="glogo">${logos.g ? `<img src="${esc(logos.g)}" alt="Greentsika">` : `<svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px;stroke:#2e8b3e;fill:none;stroke-width:2">${ic.leaf}</svg>greentsika`}</div></div>
+   <div class="hd"><div class="flogo">${logos.f ? `<img src="${esc(logos.f)}" alt="Fedrok">` : FLOGO + 'FEDROK'}</div><div class="glogo">${logos.g ? `<img src="${esc(logos.g)}" alt="Greentsika">` : `<img src="${GLOGO}" alt="Greentsika">`}</div></div>
    <h1>${esc(L.title)}</h1><div class="sub">${esc(L.sub)}</div>
    <div class="band">
     <div>${I('building')}<span><b>${L.client}</b>${esc($('#rClient').value || '—')}</span></div>

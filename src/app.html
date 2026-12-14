@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greentsika on Fedrok demo</title>
+<meta name="claude:search" content="A working demo that turns a waste-collection spreadsheet into a tamper-evident record and a branded traceability report. You upload a CSV or Excel file, check the column mapping and rejected rows, anchor the dataset fingerprint, then produce a report with a QR code that opens a public verification page. Looks like an orange, red and deep green business web app with an A4 report preview.">
+<!--FEDROK_CONFIG-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a13);--ink:light-dark(#13261a,#eef3ee);--mute:light-dark(#5b6b60,#a9b8ad);--card:light-dark(#fbf5ec,#18261c);--line:light-dark(#eadfcd,#2a3a2e);--green:#17502a;--green2:light-dark(#17502a,#7fd39a);--orange:#f7941d;--red:#e2302a;--ok:light-dark(#17703a,#7fd39a);--bad:light-dark(#c2261f,#ff8a80);--grad:linear-gradient(90deg,#f7941d,#e2302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+h2{font-size:24px;font-weight:700;margin-bottom:12px}
+h3{font-size:18px;font-weight:700}
+a{color:var(--green2)}
+pre,.scroll{overflow-x:auto}code,.hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+button,.btn,select,input{font:inherit;font-size:16px}
+button,.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--green2);background:transparent;color:var(--green2);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.primary{background:var(--grad);border-color:transparent;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+select,input[type=text]{min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--green);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px Outfit,sans-serif;color:#fff;text-decoration:none}
+.brand small{font:500 14px Inter,sans-serif;opacity:.8}
+nav.tabs{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav.tabs a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a[aria-current=page]{background:rgba(255,255,255,.16)}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.5);border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;color:#fff;min-height:40px;padding:6px 12px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--green)}
+.hero{background:var(--grad);color:#fff}
+.hero .wrap{padding-block:28px 26px;display:grid;gap:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.hero p{margin:8px 0 0;font-size:17px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:s}
+.steps div{background:rgba(255,255,255,.14);border-radius:14px;padding:12px;font-weight:600;font-size:14px;line-height:1.25}
+.steps div.on{background:#fff;color:var(--red)}
+.steps b{display:block;font:800 22px Outfit,sans-serif}
+main{padding-block:28px 60px}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.drop{display:block;border:2.5px dashed var(--orange);border-radius:18px;padding:30px 20px;text-align:center;background:var(--card);cursor:pointer}
+.drop.over{background:light-dark(#fff1de,#2a2214)}
+.drop strong{font:700 20px Outfit,sans-serif;display:block;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:light-dark(#e7f2ea,#21402b);color:var(--green2)}
+.pill.priv{background:light-dark(#fde8e6,#3a1d1b);color:var(--bad)}
+.pill.req{background:light-dark(#fff0dc,#3a2a12);color:light-dark(#8a4b00,#ffc27a)}
+.big{font:800 40px/1 Outfit,sans-serif}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}
+.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0;font-weight:600}
+.status{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;color:#fff;margin-bottom:18px}
+.status.ok{background:var(--green)}.status.bad{background:var(--red)}.status.wait{background:#6b7a70}
+.status .big{font-size:30px}
+.msg{padding:12px 14px;border-radius:12px;margin-top:12px;font-weight:500}
+.msg.ok{background:light-dark(#e7f2ea,#1d3524);color:var(--ok)}.msg.bad{background:light-dark(#fde8e6,#3a1d1b);color:var(--bad)}.msg.info{background:light-dark(#fff3e2,#2f2615)}
+.sheetbox{overflow:hidden;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,.18);background:#fff}
+.controls{display:grid;gap:12px}
+.controls label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.ledger td:first-child{font-weight:600}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--mute);font-size:14px}
+/* ---- A4 report (always light, fixed 794px, scaled to fit) ---- */
+#sheet{width:794px;min-height:1123px;padding-bottom:12px;background:#fff;color:#13261a;font:13px/1.35 Inter,sans-serif;position:relative;overflow:hidden;transform-origin:0 0;color-scheme:light}
+#sheet .pad{padding:28px 38px 0}
+#sheet .hd{display:flex;align-items:center;justify-content:space-between}
+#sheet .flogo{display:flex;align-items:center;gap:10px;font:800 30px Outfit,sans-serif;color:#17502a}
+#sheet .glogo{font:800 24px Outfit,sans-serif;color:#2e8b3e;display:flex;align-items:center;gap:6px}
+#sheet .glogo img,#sheet .flogo img{max-height:52px;max-width:200px}
+#sheet h1{font:800 35px/1.05 Outfit,sans-serif;color:#17502a;margin-top:12px}
+#sheet .sub{font-size:17px;margin-top:4px;color:#2b3a30}
+#sheet .band{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(90deg,#f7941d,#e2302a);color:#fff;border-radius:16px;margin-top:12px;padding:12px 8px}
+#sheet .band div{padding:0 12px;border-inline-start:1.5px solid rgba(255,255,255,.5);display:flex;gap:8px}
+#sheet .band div:first-child{border:0}
+#sheet .band b{display:block;font:700 15px Outfit,sans-serif}
+#sheet .band span{font-size:13px}
+#sheet .sec{display:flex;align-items:center;gap:12px;font:700 21px Outfit,sans-serif;color:#17502a;margin:14px 0 8px}
+#sheet .sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#f7941d,#e2302a)}
+#sheet .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#sheet .kpi{background:#fbf5ec;border-radius:14px;padding:12px}
+#sheet .kpi .t{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;min-height:36px;line-height:1.2}
+#sheet .kpi .v{background:#dff0de;border-radius:10px;text-align:center;font:800 27px Outfit,sans-serif;padding:6px 4px;margin-top:6px;color:#13261a}
+#sheet .two{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+#sheet .checks{background:#fbf5ec;border-radius:14px;padding:10px 14px}
+#sheet .checks div{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}
+#sheet table.ts{border:1px solid #d7e6d6;border-radius:12px;border-collapse:separate;overflow:hidden;width:100%}
+#sheet table.ts td{padding:5px 10px;border-bottom:1px solid #e3ece2;font-size:13px}
+#sheet table.ts tr:last-child td{border:0}
+#sheet table.ts td:first-child{background:#e6f2e4;font-weight:700;width:42%}
+#sheet .vals{display:grid;grid-template-columns:repeat(4,1fr);background:#fbf5ec;border-radius:14px;padding:10px 6px}
+#sheet .vals div{text-align:center;font-size:14px;font-weight:600;border-inline-start:1px solid #eadfcd;padding:0 8px;display:grid;justify-items:center;gap:6px}
+#sheet .vals div:first-child{border:0}
+#sheet .chain{position:relative;margin:14px 30px 0;background:#17502a;color:#fff;border-radius:18px;padding:12px 20px 14px;display:grid;grid-template-columns:136px 1fr;gap:10px 18px;overflow:hidden}
+#sheet .chain h3{font:700 22px Outfit,sans-serif;grid-column:1/-1;display:flex;gap:12px;align-items:center}
+#sheet .chain h3::after{content:"";flex:1;height:2px;background:#fff;opacity:.8}
+#sheet .qr{background:#fff;border-radius:12px;padding:7px;width:136px;height:136px;position:relative}
+#sheet .qr svg{width:100%;height:100%;display:block}
+#sheet .qr .mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;background:#fff;border-radius:50%;padding:3px}
+#sheet .chain ul{list-style:none;margin:0;padding:0 70px 0 0;font-size:14px}
+#sheet .chain li{display:flex;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+#sheet .chain li:last-child{border:0}
+#sheet .chain .h{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all;font-weight:400}
+#sheet .arc{position:absolute;right:-70px;bottom:-80px;width:160px;height:160px;border-radius:50%;border:24px solid #f7941d;border-color:#f7941d #e2302a transparent transparent;opacity:.95}
+#sheet .disc{margin:10px 38px 0;font-size:11px;font-style:italic;color:#3b4a40}
+#sheet .scope{font-size:11.5px;color:#4b5a50;margin-top:6px}
+#sheet svg.i{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sheet .kpi svg.i{width:34px;height:34px;color:#17502a}
+#sheet .vals svg.i{width:34px;height:34px;color:#17502a;background:#fde9cf;border-radius:50%;padding:7px}
+#sheet .checks svg.i{color:#fff;background:#17502a;border-radius:50%;padding:4px;width:24px;height:24px}
+#sheet .band svg.i{width:30px;height:30px}
+@media(max-width:860px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}nav.tabs{margin-inline-start:0;width:100%}}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.big{font-size:32px}}
+@media(prefers-reduced-motion:no-preference){.status,.msg{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#upload"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7941d"/><stop offset="1" stop-color="#e2302a"/></linearGradient></defs><circle cx="20" cy="20" r="17" fill="none" stroke="url(#fg)" stroke-width="5"/><path d="M15 28V12h11M15 20h8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>FEDROK <small>× Greentsika</small></a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#upload" data-v="upload" data-t="navAnchor">Upload and anchor</a>
+    <a href="#report" data-v="report" data-t="navReport">Report</a>
+    <a href="#verify" data-v="verify" data-t="navVerify">Verify</a>
+    <a href="#ledger" data-v="ledger" data-t="navLedger">Ledger</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
+</div></header>
+
+<div class="hero" id="hero"><div class="wrap">
+  <div>
+    <h1 data-t="heroTitle">Turn waste records into proof customers can check</h1>
+    <p data-t="heroText">Upload Greentsika's collection spreadsheet, anchor its fingerprint on Fedrok, and hand clients a branded report with a QR code they can verify themselves.</p>
+    <p class="muted" style="color:#fff;opacity:.9;font-size:14px" id="modeLine"></p>
+  </div>
+  <div class="steps" id="steps">
+    <div data-s="1"><b>1</b><span data-t="s1">Upload file</span></div>
+    <div data-s="2"><b>2</b><span data-t="s2">Check rows</span></div>
+    <div data-s="3"><b>3</b><span data-t="s3">Anchor on Fedrok</span></div>
+    <div data-s="4"><b>4</b><span data-t="s4">Share report</span></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+<!-- ============ UPLOAD AND ANCHOR ============ -->
+<section class="view" id="v-upload">
+  <div class="grid2">
+    <div>
+      <label class="drop" id="drop" for="file" tabindex="0">
+        <strong data-t="dropTitle">Drop a CSV or Excel file here</strong>
+        <span class="muted" data-t="dropText">or click to choose one. The file stays in your browser; only its fingerprint is anchored.</span>
+      </label>
+      <input type="file" id="file" accept=".csv,.xlsx,.xls,text/csv" hidden>
+      <div class="row" style="margin-top:12px">
+        <button type="button" id="sampleNov" data-t="sampleNov">Use sample: November 2026</button>
+        <button type="button" id="sampleDec" data-t="sampleDec">Sample: December 2026</button>
+        <button type="button" id="dlSample" data-t="dlSample">Download sample CSV</button>
+      </div>
+      <p class="muted" data-t="sampleNote">Sample files hold invented records for 12 fictional customers in Toliara; two rows contain deliberate errors.</p>
+    </div>
+    <div class="card" id="fileCard">
+      <h3 data-t="howTitle">What happens to the data</h3>
+      <ul style="margin:10px 0 0;padding-inline-start:20px">
+        <li data-t="how1">Each accepted row is hashed (SHA-256) in your browser.</li>
+        <li data-t="how2">The row hashes are combined into one Merkle root: the dataset's fingerprint.</li>
+        <li data-t="how3">Only the root, a reference, the row count and the period go on-chain.</li>
+        <li data-t="how4">Customer names, collector and vehicle IDs never leave Greentsika's file.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" id="mapCard" hidden>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" data-t="mapTitle">Column mapping</h2><span class="muted" id="fileName"></span></div>
+    <p class="muted" data-t="mapNote">Columns are matched automatically. Change any that are wrong; the mapping is saved for next month's upload.</p>
+    <div class="scroll"><table class="stack" id="mapTable"><thead><tr><th data-t="thField">Field</th><th data-t="thColumn">Column in your file</th><th data-t="thExample">Example</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card" id="valCard" hidden>
+    <h2 data-t="valTitle">Validation</h2>
+    <div class="row" style="gap:28px">
+      <div><div class="big" id="nAcc" style="color:var(--ok)">0</div><span class="muted" data-t="accepted">rows accepted</span></div>
+      <div><div class="big" id="nRej" style="color:var(--bad)">0</div><span class="muted" data-t="rejected">rows rejected</span></div>
+      <div><div class="big" id="nPeriod">–</div><span class="muted" data-t="period">reporting period</span></div>
+    </div>
+    <div id="rejList"></div>
+    <div id="hashBox" style="margin-top:14px"></div>
+    <label id="tokRow" style="display:none;gap:4px;margin-top:14px;max-width:420px;font-size:14px;font-weight:600">Fedrok API token<input type="password" id="apiTok" autocomplete="off" style="min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></label>
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="primary" id="anchorBtn" disabled data-t="anchorBtn">Anchor on Fedrok</button>
+      <span class="muted" id="anchorHint"></span>
+    </div>
+  </div>
+
+  <div class="card" id="doneCard" hidden></div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section class="view" id="v-report">
+  <div id="repEmpty" class="card" hidden><h2 data-t="noRepTitle">No anchored dataset yet</h2><p data-t="noRepText">Anchor a file first, or pick one from the ledger.</p><a class="btn" href="#upload" data-t="goUpload">Go to upload</a></div>
+  <div class="grid2" id="repMain" style="grid-template-columns:minmax(0,320px) minmax(0,1fr)">
+    <div class="controls card">
+      <label><span data-t="cRef">Anchored dataset</span><select id="rRef"></select></label>
+      <label><span data-t="cScope">Report covers</span><select id="rScope"></select></label>
+      <label><span data-t="cClient">Client name shown on report</span><input type="text" id="rClient" autocomplete="off"></label>
+      <label><span data-t="cLoc">Location</span><input type="text" id="rLoc" value="Toliara, Madagascar" autocomplete="off"></label>
+      <label><span data-t="cLang">Report language</span><select id="rLang"><option value="en">English</option><option value="fr">Français</option></select></label>
+      <label><span data-t="cLogoG">Greentsika logo (optional image)</span><input type="file" id="logoG" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+      <label><span data-t="cLogoF">Fedrok logo (optional image)</span><input type="file" id="logoF" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+      <div class="row">
+        <button type="button" class="primary" id="pdfBtn" data-t="pdfBtn">Download PDF</button>
+        <button type="button" id="copyLink" data-t="copyLink">Copy verify link</button>
+      </div>
+      <div id="repMsg"></div>
+    </div>
+    <div><div class="sheetbox" id="sheetBox"><div id="sheet"></div></div></div>
+  </div>
+</section>
+
+<!-- ============ VERIFY ============ -->
+<section class="view" id="v-verify">
+  <form class="row card" id="vForm" style="align-items:end">
+    <label style="flex:1 1 260px;display:grid;gap:4px;font-weight:600;font-size:14px"><span data-t="vRefLabel">Verification reference</span><input type="text" id="vRef" placeholder="FDK-GTS-2026-11-001" autocomplete="off" spellcheck="false"></label>
+    <button type="submit" class="primary" data-t="vCheck">Check</button>
+  </form>
+  <div id="vOut"></div>
+</section>
+
+<!-- ============ LEDGER ============ -->
+<section class="view" id="v-ledger">
+  <h2 data-t="ledTitle">Anchored datasets</h2>
+  <p class="muted" id="ledNote"></p>
+  <div class="scroll"><table class="stack ledger" id="ledTable"><thead><tr><th data-t="thRef">Reference</th><th data-t="thPeriod">Period</th><th data-t="thRows">Rows</th><th data-t="thWhen">Anchored (UTC)</th><th data-t="thRoot">Dataset hash</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+</main>
+<footer><div class="wrap" data-t="foot">Demo for the Greentsika pilot. Anchoring proves the records have not changed since upload; it does not certify that waste was physically collected or disposed of.</div></footer>
+
+<script>/*QRCODE*/</script>
+<script>/*CORE*/</script>
+<script>
+{
+const C = FedrokCore;
+const CFG = window.FEDROK_CONFIG || {};
+const PUBLIC_BASE = CFG.publicBase || '/*ARTIFACT_URL*/';
+const SAMPLES = /*SAMPLES*/;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem('fdk-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('fdk-' + k, JSON.stringify(v)); } catch (e) { } } };
+const fmt = (n, l) => Number(n).toLocaleString(l === 'fr' ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 0 });
+const utc = (ms, l) => { const d = new Date(ms); return d.toLocaleDateString(l === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) + ' | ' + d.toISOString().slice(11, 16) + ' UTC'; };
+const short = h => h ? h.slice(0, 10) + '…' + h.slice(-8) : '';
+const verifyUrl = ref => PUBLIC_BASE + '#verify-' + ref.toLowerCase();
+
+// ---------- language ----------
+const T = {
+ en: { navAnchor: 'Upload and anchor', navReport: 'Report', navVerify: 'Verify', navLedger: 'Ledger', heroTitle: 'Turn waste records into proof customers can check', heroText: "Upload Greentsika's collection spreadsheet, anchor its fingerprint on Fedrok, and hand clients a branded report with a QR code they can verify themselves.", s1: 'Upload file', s2: 'Check rows', s3: 'Anchor on Fedrok', s4: 'Share report', dropTitle: 'Drop a CSV or Excel file here', dropText: 'or click to choose one. The file stays in your browser; only its fingerprint is anchored.', sampleNov: 'Use sample: November 2026', sampleDec: 'Sample: December 2026', dlSample: 'Download sample CSV', sampleNote: 'Sample files hold invented records for 12 fictional customers in Toliara; two rows contain deliberate errors.', howTitle: 'What happens to the data', how1: 'Each accepted row is hashed (SHA-256) in your browser.', how2: "The row hashes are combined into one Merkle root: the dataset's fingerprint.", how3: 'Only the root, a reference, the row count and the period go on-chain.', how4: "Customer names, collector and vehicle IDs never leave Greentsika's file.", mapTitle: 'Column mapping', mapNote: "Columns are matched automatically. Change any that are wrong; the mapping is saved for next month's upload.", thField: 'Field', thColumn: 'Column in your file', thExample: 'Example', valTitle: 'Validation', accepted: 'rows accepted', rejected: 'rows rejected', period: 'reporting period', periodL: 'Period', anchorBtn: 'Anchor on Fedrok', noRepTitle: 'No anchored dataset yet', noRepText: 'Anchor a file first, or pick one from the ledger.', goUpload: 'Go to upload', cRef: 'Anchored dataset', cScope: 'Report covers', cClient: 'Client name shown on report', cLoc: 'Location', cLang: 'Report language', cLogoG: 'Greentsika logo (optional image)', cLogoF: 'Fedrok logo (optional image)', pdfBtn: 'Download PDF', copyLink: 'Copy verify link', vRefLabel: 'Verification reference', vCheck: 'Check', ledTitle: 'Anchored datasets', thRef: 'Reference', thPeriod: 'Period', thRows: 'Rows', thWhen: 'Anchored (UTC)', thRoot: 'Dataset hash', foot: 'Demo for the Greentsika pilot. Anchoring proves the records have not changed since upload; it does not certify that waste was physically collected or disposed of.',
+  notMapped: '(not in file)', required: 'required', private: 'off-chain only', mapSaved: 'Mapping saved for the next upload.', missingReq: 'Map every required field to continue: ', line: 'Line', reason: 'Problem', 'missing': 'missing', 'bad': 'not valid', 'duplicate': 'duplicate', fingerprint: 'Dataset fingerprint (Merkle root)', rowsHashed: 'rows hashed in this browser', anchoring: 'Anchoring…', anchoredTitle: 'Anchored', ref: 'Reference', tx: 'Transaction', block: 'Block', time: 'Timestamp', network: 'Network', openReport: 'Create report', openVerify: 'Open verification page', allCust: 'All customers', cat: 'Category', site: 'Customer code', anchoredOk: 'Anchored and unchanged', notFound: 'No anchor found for this reference', notFoundText: 'Check the reference on the report, or the QR code may point to another ledger.', root: 'Dataset hash', rows: 'Records', issuer: 'Submitted by', checkFile: 'Check a file against this record', checkFileText: 'Drop the original spreadsheet here. It is hashed in your browser and compared with the anchored fingerprint.', tryTampered: 'Try a copy with one value changed', match: 'Matches: this file is exactly the anchored dataset.', noMatch: 'Does not match: this file differs from the anchored dataset.', changedRows: 'Changed records', missingRows: 'Missing records', extraRows: 'Extra records', publicTotals: 'Public totals', privacyNote: 'No customer names, collector IDs or vehicle IDs are stored on-chain or shown here.', loading: 'Loading…', ledgerEmpty: 'Nothing anchored yet.', copied: 'Link copied.', copyFail: 'Copy was blocked; the link is: ', pdfMaking: 'Building the PDF…', pdfDone: 'PDF ready.', pdfNo: 'Saving files is not available in this view. Open the demo on claude.ai or the self-hosted version to download.', fileErr: 'Could not read this file: ', modeDb: 'Ledger: Fedrok demo ledger (simulated chain, shared between viewers). Switches to Hyperledger Besu when Fedrok launches.', modeLocal: 'Ledger: this browser only (simulated chain). Sign in to claude.ai to share anchors between devices.', modeHttp: 'Ledger: ', readOnly: 'You can verify here, but only Fedrok operators can anchor.', anchorErr: 'Anchoring failed: ', alreadyRoot: 'This exact dataset is already anchored as ', viewIt: 'view it', sampleData: 'sample data', tampered: 'Modified copy: one weight changed by 10 kg on ', simulated: 'simulated', modeStatic: 'Ledger: Fedrok demo ledger published with this site (simulated chain). Switches to Hyperledger Besu when Fedrok launches.', staticPublish: 'Saved in this browser only. To make the QR code work for customers, download the ledger file and add it to the docs/ledger folder of the repository (or anchor with scripts/anchor-file.js --ledger-dir, which does it for you).', dlRec: 'Download ledger file' },
+ fr: { navAnchor: 'Importer et ancrer', navReport: 'Rapport', navVerify: 'Vérifier', navLedger: 'Registre', heroTitle: 'Des données de collecte que vos clients peuvent vérifier', heroText: "Importez le tableur de collecte de Greentsika, ancrez son empreinte sur Fedrok et remettez à vos clients un rapport avec un QR code qu'ils peuvent vérifier eux-mêmes.", s1: 'Importer le fichier', s2: 'Contrôler les lignes', s3: 'Ancrer sur Fedrok', s4: 'Partager le rapport', dropTitle: 'Déposez un fichier CSV ou Excel ici', dropText: 'ou cliquez pour en choisir un. Le fichier reste dans votre navigateur ; seule son empreinte est ancrée.', sampleNov: 'Exemple : novembre 2026', sampleDec: 'Exemple : décembre 2026', dlSample: "Télécharger l'exemple CSV", sampleNote: "Les fichiers d'exemple contiennent des données inventées pour 12 clients fictifs à Toliara ; deux lignes comportent des erreurs volontaires.", howTitle: 'Ce que deviennent les données', how1: 'Chaque ligne acceptée est hachée (SHA-256) dans votre navigateur.', how2: "Les empreintes des lignes forment une racine de Merkle : l'empreinte du jeu de données.", how3: 'Seuls la racine, une référence, le nombre de lignes et la période vont sur la blockchain.', how4: 'Les noms des clients, des collecteurs et des véhicules ne quittent jamais le fichier de Greentsika.', mapTitle: 'Correspondance des colonnes', mapNote: "Les colonnes sont reconnues automatiquement. Corrigez si besoin ; la correspondance est gardée pour l'import du mois prochain.", thField: 'Champ', thColumn: 'Colonne du fichier', thExample: 'Exemple', valTitle: 'Contrôle', accepted: 'lignes acceptées', rejected: 'lignes rejetées', period: 'période', periodL: 'Période', anchorBtn: 'Ancrer sur Fedrok', noRepTitle: 'Aucun jeu de données ancré', noRepText: 'Ancrez d’abord un fichier, ou choisissez-en un dans le registre.', goUpload: 'Aller à l’import', cRef: 'Jeu de données ancré', cScope: 'Le rapport couvre', cClient: 'Nom du client sur le rapport', cLoc: 'Lieu', cLang: 'Langue du rapport', cLogoG: 'Logo Greentsika (image, facultatif)', cLogoF: 'Logo Fedrok (image, facultatif)', pdfBtn: 'Télécharger le PDF', copyLink: 'Copier le lien de vérification', vRefLabel: 'Référence de vérification', vCheck: 'Vérifier', ledTitle: 'Jeux de données ancrés', thRef: 'Référence', thPeriod: 'Période', thRows: 'Lignes', thWhen: 'Ancré (UTC)', thRoot: 'Empreinte', foot: "Démo du pilote Greentsika. L'ancrage prouve que les données n'ont pas changé depuis l'import ; il ne certifie pas la collecte ou l'élimination physique des déchets.",
+  notMapped: '(absent du fichier)', required: 'obligatoire', private: 'hors chaîne', mapSaved: 'Correspondance enregistrée pour le prochain import.', missingReq: 'Associez chaque champ obligatoire pour continuer : ', line: 'Ligne', reason: 'Problème', 'missing': 'manquant', 'bad': 'invalide', 'duplicate': 'en double', fingerprint: 'Empreinte du jeu de données (racine de Merkle)', rowsHashed: 'lignes hachées dans ce navigateur', anchoring: 'Ancrage…', anchoredTitle: 'Ancré', ref: 'Référence', tx: 'Transaction', block: 'Bloc', time: 'Horodatage', network: 'Réseau', openReport: 'Créer le rapport', openVerify: 'Ouvrir la page de vérification', allCust: 'Tous les clients', cat: 'Catégorie', site: 'Code client', anchoredOk: 'Ancré et inchangé', notFound: 'Aucun ancrage pour cette référence', notFoundText: 'Vérifiez la référence du rapport ; le QR code renvoie peut-être à un autre registre.', root: 'Empreinte', rows: 'Enregistrements', issuer: 'Soumis par', checkFile: 'Comparer un fichier à cet ancrage', checkFileText: "Déposez le tableur d'origine. Il est haché dans votre navigateur et comparé à l'empreinte ancrée.", tryTampered: 'Essayer une copie avec une valeur modifiée', match: 'Conforme : ce fichier est exactement le jeu de données ancré.', noMatch: 'Non conforme : ce fichier diffère du jeu de données ancré.', changedRows: 'Enregistrements modifiés', missingRows: 'Enregistrements manquants', extraRows: 'Enregistrements en plus', publicTotals: 'Totaux publics', privacyNote: "Aucun nom de client, de collecteur ou de véhicule n'est stocké sur la blockchain ni affiché ici.", loading: 'Chargement…', ledgerEmpty: 'Rien n’est encore ancré.', copied: 'Lien copié.', copyFail: 'Copie bloquée ; voici le lien : ', pdfMaking: 'Création du PDF…', pdfDone: 'PDF prêt.', pdfNo: "L'enregistrement de fichiers n'est pas disponible ici. Ouvrez la démo sur claude.ai ou la version hébergée pour télécharger.", fileErr: 'Lecture impossible : ', modeDb: 'Registre : registre de démonstration Fedrok (chaîne simulée, partagée entre utilisateurs). Passera sur Hyperledger Besu au lancement de Fedrok.', modeLocal: 'Registre : ce navigateur uniquement (chaîne simulée). Connectez-vous à claude.ai pour partager les ancrages.', modeHttp: 'Registre : ', readOnly: 'Vous pouvez vérifier ici, mais seuls les opérateurs Fedrok peuvent ancrer.', anchorErr: "Échec de l'ancrage : ", alreadyRoot: 'Ce jeu de données est déjà ancré sous ', viewIt: 'voir', sampleData: "données d'exemple", tampered: 'Copie modifiée : un poids changé de 10 kg sur ', simulated: 'simulé', modeStatic: 'Registre : registre de démonstration Fedrok publié avec ce site (chaîne simulée). Passera sur Hyperledger Besu au lancement de Fedrok.', staticPublish: 'Enregistré dans ce navigateur uniquement. Pour que le QR code fonctionne chez vos clients, téléchargez le fichier du registre et ajoutez-le au dossier docs/ledger du dépôt (ou ancrez avec scripts/anchor-file.js --ledger-dir).', dlRec: 'Télécharger le fichier du registre' },
+};
+// report wording (its own language switch)
+const R = {
+ en: { title: 'Trusted Waste Traceability Report', sub: 'Greentsika waste data anchored on Fedrok', client: 'Client:', period: 'Reporting period:', loc: 'Location:', status: 'Status:', stOk: 'Anchored on Fedrok', stDemo: 'Anchored on demo ledger', stSample: 'Illustrative sample report', key: 'Key results', keyOrg: 'Greentsika', plastic: 'Plastic waste collected', food: 'Food waste collected', events: 'Collection events', disposal: 'Documented disposal', shows: 'What this report shows', sh1: 'Waste records submitted by Greentsika', sh2: 'Approved dataset anchored on the Fedrok blockchain', sh3: 'Tamper-evident reporting for customers, tenders and funding applications', sum: 'Traceability summary', batches: 'Verified batches:', range: 'Date range:', sites: 'Collection sites:', districts: 'Districts:', evidence: 'Disposal evidence:', format: 'Data format:', formatV: 'Record-level, Merkle-anchored', total: 'Total collected:', mixed: 'incl. mixed', value: 'Commercial value to the customer', v1: 'Supports ESG reporting', v2: 'Strengthens supplier transparency', v3: 'Provides a trusted audit trail', v4: 'Improves tender and grant readiness', chain: 'Blockchain verification', anchored: 'Anchored on Fedrok', anchoredDemo: 'Anchored on Fedrok demo ledger', vref: 'Verification reference:', ts: 'Timestamp:', fp: 'Dataset fingerprint:', off: 'Sensitive source data remains off-chain', scan: 'Scan to verify', disc: 'Blockchain anchoring demonstrates record integrity, not independent certification of physical waste collection or disposal.', discSample: 'Figures are invented sample data for demonstration.', scopeLine: (s, n, r) => `Figures cover ${s}, taken from dataset ${r} (${n} records in total).`, months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], to: '–', evMap: { 'photo': 'photos', 'GPS': 'GPS', 'confirmation site': 'site confirmation' }, and: 'and', timestamps: 'timestamps' },
+ fr: { title: 'Rapport de traçabilité des déchets', sub: 'Données Greentsika ancrées sur Fedrok', client: 'Client :', period: 'Période :', loc: 'Lieu :', status: 'Statut :', stOk: 'Ancré sur Fedrok', stDemo: 'Ancré sur le registre de démo', stSample: "Rapport d'exemple illustratif", key: 'Résultats clés', keyOrg: 'Greentsika', plastic: 'Déchets plastiques collectés', food: 'Déchets alimentaires collectés', events: 'Collectes effectuées', disposal: 'Élimination documentée', shows: 'Ce que montre ce rapport', sh1: 'Données de collecte transmises par Greentsika', sh2: 'Jeu de données validé et ancré sur la blockchain Fedrok', sh3: 'Rapports infalsifiables pour clients, appels d’offres et financements', sum: 'Résumé de traçabilité', batches: 'Lots vérifiés :', range: 'Période couverte :', sites: 'Sites de collecte :', districts: 'Quartiers :', evidence: "Preuve d'élimination :", format: 'Format des données :', formatV: 'Par enregistrement, ancré par Merkle', total: 'Total collecté :', mixed: 'dont mixte', value: 'Valeur commerciale pour le client', v1: 'Appuie le reporting RSE', v2: 'Renforce la transparence fournisseur', v3: "Fournit une piste d'audit fiable", v4: 'Prépare aux appels d’offres et subventions', chain: 'Vérification blockchain', anchored: 'Ancré sur Fedrok', anchoredDemo: 'Ancré sur le registre de démo Fedrok', vref: 'Référence :', ts: 'Horodatage :', fp: 'Empreinte :', off: 'Les données sensibles restent hors chaîne', scan: 'Scanner pour vérifier', disc: "L'ancrage blockchain atteste l'intégrité des données, pas une certification indépendante de la collecte ou de l'élimination physique des déchets.", discSample: "Chiffres d'exemple inventés pour la démonstration.", scopeLine: (s, n, r) => `Chiffres pour ${s}, issus du jeu de données ${r} (${n} enregistrements au total).`, months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], to: '–', evMap: { 'photo': 'photos', 'GPS': 'GPS', 'confirmation site': 'confirmation du site' }, and: 'et', timestamps: 'horodatage' },
+};
+let lang = store.get('lang', 'en');
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+function applyLang() {
+  document.documentElement.lang = lang;
+  $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  setModeLine(); route();
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('lang', lang); $('#rLang').value = lang; applyLang(); }));
+
+// ---------- ledger adapters ----------
+// mock (claude.ai shared db or this browser) now; http -> the Node service, which talks to Besu.
+const simTx = async (ref, root, ts) => '0x' + C.hex(await C.sha256(new TextEncoder().encode(`${ref}|${root}|${ts}`)));
+function LocalLedger() {
+  const all = () => store.get('ledger', {});
+  return {
+    kind: 'local', canWrite: true, network: 'Fedrok demo ledger (' + t('simulated') + ')',
+    async list() { return Object.values(all()).sort((a, b) => b.timestamp - a.timestamp); },
+    async get(ref) { return all()[ref] || null; },
+    async nextRef(period) { return C.makeRef(period, Object.keys(all()).filter(r => r.startsWith(`FDK-GTS-${period}-`)).length + 1); },
+    async anchor(rec) { const l = all(); rec.timestamp = Date.now(); rec.block = Object.keys(l).length + 1; rec.txHash = await simTx(rec.ref, rec.root, rec.timestamp); rec.network = 'Fedrok demo ledger'; rec.mode = 'mock'; l[rec.ref] = rec; store.set('ledger', l); return rec; },
+  };
+}
+function DbLedger(db) {
+  const col = () => db.collection('anchors');
+  return {
+    kind: 'db', canWrite: true, network: 'Fedrok demo ledger',
+    async list() { const s = await col().orderBy('timestamp', 'desc').limit(100).get(); return s.docs.map(d => d.data()); },
+    async get(ref) { const s = await db.doc('anchors/' + ref).get(); return s.exists ? s.data() : null; },
+    async nextRef(period) { const s = await col().where('period', '==', period).get(); return C.makeRef(period, s.docs.filter(d => String(d.data().ref).startsWith(`FDK-GTS-${period}-`)).length + 1); },
+    async anchor(rec) {
+      const n = (await col().get()).docs.length;
+      if ((await db.doc('anchors/' + rec.ref).get()).exists) throw new Error('AlreadyAnchored');
+      rec.timestamp = Date.now(); rec.block = n + 1; rec.txHash = await simTx(rec.ref, rec.root, rec.timestamp); rec.network = 'Fedrok demo ledger'; rec.mode = 'mock';
+      await db.doc('anchors/' + rec.ref).set(rec); return rec;
+    },
+  };
+}
+function HttpLedger(base) {
+  const j = async (p, o) => { const r = await fetch(base + p, o); const b = await r.json().catch(() => ({})); if (!r.ok && r.status !== 404) throw new Error(b.error || r.status); return r.status === 404 ? null : b; };
+  const norm = b => b && ({ ...b, timestamp: b.timestamp * 1000, block: b.blockNumber });
+  let info = { network: 'Fedrok' };
+  j('/info').then(i => { info = i; ledger.network = i.network; setModeLine(); }).catch(() => { });
+  const ledger = {
+    kind: 'http', canWrite: true, network: info.network,
+    async list() { return ((await j('/anchors')) || []).map(norm); },
+    async get(ref) { return norm(await j('/anchors/' + encodeURIComponent(ref))); },
+    async nextRef(period) { return (await j('/next-ref?period=' + period)).ref; },
+    async anchor(rec) {
+      const h = { 'Content-Type': 'application/json' }; const tok = store.get('apiToken', ''); if (tok) h.Authorization = 'Bearer ' + tok;
+      const b = await j('/anchors', { method: 'POST', headers: h, body: JSON.stringify({ ...rec, ref: undefined }) });
+      return { ...rec, ...norm(b) };
+    },
+  };
+  return ledger;
+}
+// static: a read-only ledger published as JSON files next to the page (GitHub Pages).
+// Anchors made in the browser are kept locally and offered as a file to commit to ledger/.
+function StaticLedger(base) {
+  const loc = LocalLedger();
+  const j = async p => { try { const r = await fetch(base + p, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  return {
+    kind: 'static', canWrite: true, network: 'Fedrok demo ledger',
+    async list() { const pub = (await j('index.json')) || [], mine = await loc.list(); const seen = new Set(pub.map(r => r.ref)); return [...pub, ...mine.filter(r => !seen.has(r.ref))].sort((a, b) => b.timestamp - a.timestamp); },
+    async get(ref) { return (await j(ref + '.json')) || await loc.get(ref); },
+    async nextRef(period) { const all = await this.list(); return C.makeRef(period, all.filter(r => r.ref.startsWith(`FDK-GTS-${period}-`)).length + 1); },
+    async anchor(rec) { const r = await loc.anchor(rec); r.unpublished = true; return r; },
+  };
+}
+let ledger = CFG.adapter === 'http' ? HttpLedger(CFG.apiBase || '/api') : CFG.adapter === 'static' ? StaticLedger(CFG.ledgerBase || 'ledger/') : LocalLedger();
+let ledgerReady = Promise.resolve();
+if (!CFG.adapter && window.claude && claude.use) {
+  ledgerReady = Promise.race([claude.use('db'), new Promise(r => setTimeout(() => r(null), 10000))])
+    .then(db => { if (db) ledger = DbLedger(db); setModeLine(); }).catch(() => { });
+}
+function setModeLine() {
+  $('#modeLine').textContent = ledger.kind === 'db' ? t('modeDb') : ledger.kind === 'http' ? t('modeHttp') + (ledger.network || '') : ledger.kind === 'static' ? t('modeStatic') : t('modeLocal');
+}
+
+// ---------- state ----------
+const S = { name: '', headers: [], raw: [], map: {}, val: null, hash: null, sample: false, sampleKey: '' };
+
+// ---------- reading files ----------
+let xlsxP = null;
+const loadScript = srcs => new Promise((ok, bad) => { const tryN = i => { if (i >= srcs.length) return bad(new Error('library failed to load')); const s = document.createElement('script'); s.src = srcs[i]; s.onload = ok; s.onerror = () => { s.remove(); tryN(i + 1); }; document.head.appendChild(s); }; tryN(0); });
+const needXLSX = () => xlsxP || (xlsxP = loadScript(['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js']));
+async function readFile(file) {
+  if (/\.xlsx?$/i.test(file.name)) {
+    await needXLSX();
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '', dateNF: 'yyyy-mm-dd hh:mm' });
+    const headers = (rows.shift() || []).map(h => String(h).trim());
+    return { headers, rows: rows.filter(r => r.some(x => String(x).trim())).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] == null ? '' : String(r[i])]))) };
+  }
+  return C.parseCSV(await file.text());
+}
+
+// ---------- upload flow ----------
+async function takeFile(file) {
+  try { const p = await readFile(file); load(file.name, p, false); }
+  catch (e) { $('#mapCard').hidden = false; $('#fileName').textContent = file.name; $('#mapTable tbody').innerHTML = `<tr><td colspan="3"><div class="msg bad">${esc(t('fileErr') + e.message)}</div></td></tr>`; }
+}
+function load(name, parsed, sampleKey) {
+  Object.assign(S, { name, headers: parsed.headers, raw: parsed.rows, sample: !!sampleKey, sampleKey: sampleKey || '' });
+  const saved = store.get('map', {}), auto = C.autoMap(S.headers);
+  S.map = {}; for (const f of C.FIELDS) S.map[f.key] = saved[f.key] && S.headers.includes(saved[f.key]) ? saved[f.key] : auto[f.key];
+  $('#doneCard').hidden = true;
+  renderMap(); recheck(); step(2);
+  $('#mapCard').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+function renderMap() {
+  $('#mapCard').hidden = false; $('#fileName').textContent = S.name + ' · ' + S.raw.length + ' ' + (lang === 'fr' ? 'lignes' : 'rows');
+  const ex = S.raw[0] || {};
+  $('#mapTable tbody').innerHTML = C.FIELDS.map(f => `<tr><td><strong>${esc(f[lang] || f.en)}</strong> ${f.req ? `<span class="pill req">${t('required')}</span>` : ''} ${f.priv ? `<span class="pill priv">${t('private')}</span>` : ''}</td>
+    <td><select data-k="${f.key}" aria-label="${esc(f.en)}"><option value="">${t('notMapped')}</option>${S.headers.map(h => `<option ${S.map[f.key] === h ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select></td>
+    <td class="muted">${esc(S.map[f.key] ? ex[S.map[f.key]] : '')}</td></tr>`).join('');
+}
+$('#mapTable').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  S.map[k] = e.target.value || undefined; store.set('map', S.map); renderMap(); recheck();
+  $('#anchorHint').textContent = t('mapSaved');
+});
+async function recheck() {
+  $('#valCard').hidden = false;
+  const miss = C.FIELDS.filter(f => f.req && !S.map[f.key]);
+  if (miss.length) {
+    S.val = null; S.hash = null; $('#nAcc').textContent = '–'; $('#nRej').textContent = '–'; $('#nPeriod').textContent = '–';
+    $('#rejList').innerHTML = `<div class="msg bad">${esc(t('missingReq') + miss.map(f => f[lang] || f.en).join(', '))}</div>`;
+    $('#hashBox').innerHTML = ''; $('#anchorBtn').disabled = true; return;
+  }
+  store.set('map', S.map);
+  S.val = C.validate(S.raw, S.map);
+  S.hash = await C.hashDataset(S.val.accepted);
+  const period = C.periodOf(S.val.accepted);
+  $('#nAcc').textContent = S.val.accepted.length; $('#nRej').textContent = S.val.rejected.length; $('#nPeriod').textContent = period || '–';
+  const why = w => { const [a, b] = w.split(':'); const f = C.FIELDS.find(x => x.key === b); return `${t(a)}: ${f ? (f[lang] || f.en) : b}`; };
+  $('#rejList').innerHTML = S.val.rejected.length ? `<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>${t('line')}</th><th>ID</th><th>${t('reason')}</th></tr></thead><tbody>${S.val.rejected.map(r => `<tr><td>${r.line}</td><td>${esc(r.id || '–')}</td><td>${esc(r.why.map(why).join('; '))}</td></tr>`).join('')}</tbody></table></div>` : '';
+  $('#hashBox').innerHTML = `<div class="muted">${t('fingerprint')}</div><div class="hash" style="font-size:15px;font-weight:600">${S.hash.root}</div><div class="muted">${S.val.accepted.length} ${t('rowsHashed')}</div>`;
+  $('#anchorBtn').disabled = !S.val.accepted.length || !period;
+  await ledgerReady;
+  const prior = (await ledger.list().catch(() => [])).find(a => a.root === S.hash.root);
+  $('#anchorHint').innerHTML = prior ? `${esc(t('alreadyRoot'))}<a href="#verify-${esc(prior.ref.toLowerCase())}">${esc(prior.ref)}</a>` : '';
+  step(3);
+}
+
+function summaries(rows) {
+  const by = (k) => { const g = {}; for (const r of rows) (g[r[k]] = g[r[k]] || []).push(r); return Object.fromEntries(Object.entries(g).map(([n, rs]) => [n, C.summarize(rs)])); };
+  return { all: C.summarize(rows), bySite: by('site_ref'), byCat: S.map.customer_type ? by('customer_type') : {} };
+}
+$('#anchorBtn').addEventListener('click', async () => {
+  const b = $('#anchorBtn'); b.disabled = true; b.textContent = t('anchoring');
+  try {
+    await ledgerReady;
+    const period = C.periodOf(S.val.accepted);
+    const rec = { ref: await ledger.nextRef(period), org: 'GTS', issuer: 'Greentsika', root: S.hash.root, rowCount: S.val.accepted.length, period, leaves: S.hash.leaves, summary: summaries(S.val.accepted), sample: S.sample, rejectedCount: S.val.rejected.length };
+    const r = await ledger.anchor(rec);
+    store.set('last', r.ref);
+    showDone(r); step(4);
+  } catch (e) { $('#anchorHint').innerHTML = `<span style="color:var(--bad)">${esc(t('anchorErr') + (e.message || e.code || e))}</span>`; }
+  b.textContent = t('anchorBtn'); b.disabled = false;
+});
+function showDone(r) {
+  const d = $('#doneCard'); d.hidden = false;
+  d.innerHTML = `<div class="status ok" style="margin:0 0 14px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><div class="big">${esc(t('anchoredTitle'))}</div><div>${esc(r.ref)}</div></div></div>
+  <dl class="kv"><dt>${t('ref')}</dt><dd>${esc(r.ref)}</dd><dt>${t('time')}</dt><dd>${esc(utc(r.timestamp, lang))}</dd><dt>${t('tx')}</dt><dd class="hash">${esc(r.txHash)}</dd><dt>${t('block')}</dt><dd>${esc(r.block)}</dd><dt>${t('network')}</dt><dd>${esc(r.network)}${r.mode === 'mock' && !/simul/i.test(r.network || '') ? ' (' + t('simulated') + ')' : ''}</dd><dt>${t('root')}</dt><dd class="hash">${esc(r.root)}</dd></dl>
+  <div class="row" style="margin-top:14px"><a class="btn" style="background:var(--grad);color:#fff;border-color:transparent" href="#report-${esc(r.ref.toLowerCase())}">${t('openReport')}</a><a class="btn" href="#verify-${esc(r.ref.toLowerCase())}">${t('openVerify')}</a></div>
+  ${r.unpublished ? `<div class="msg info">${esc(t('staticPublish'))}<div class="row" style="margin-top:10px"><button type="button" id="dlRec">${esc(t('dlRec'))}</button></div></div>` : ''}`;
+  const dr = $('#dlRec'); if (dr) dr.addEventListener('click', () => save(r.ref + '.json', JSON.stringify(r), d));
+  d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+if (CFG.needsToken) { $('#tokRow').style.display = 'grid'; $('#apiTok').value = store.get('apiToken', ''); $('#apiTok').addEventListener('change', e => store.set('apiToken', e.target.value.trim())); }
+function step(n) { $$('#steps div').forEach(d => d.classList.toggle('on', +d.dataset.s === n)); }
+
+const drop = $('#drop');
+$('#file').addEventListener('change', e => { const f = e.target.files[0]; if (f) takeFile(f); e.target.value = ''; });
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) takeFile(f); });
+$('#sampleNov').addEventListener('click', () => load('greentsika_collectes_2026-11.csv', C.parseCSV(SAMPLES.nov), 'nov'));
+$('#sampleDec').addEventListener('click', () => load('greentsika_collectes_2026-12.csv', C.parseCSV(SAMPLES.dec), 'dec'));
+async function save(filename, data, msgEl) {
+  const dl = window.claude && claude.use ? await claude.use('downloads').catch(() => null) : null;
+  if (dl) { try { await dl.save({ filename, data }); return true; } catch (e) { if (e && e.code === 'declined') return false; } }
+  if (!window.claude) { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename; a.click(); return true; }
+  if (msgEl) msgEl.innerHTML = `<div class="msg info">${esc(t('pdfNo'))}</div>`;
+  return false;
+}
+$('#dlSample').addEventListener('click', () => save('greentsika_collectes_2026-11.csv', SAMPLES.nov, $('#anchorHint')));
+
+// ---------- report ----------
+const ic = {
+  building: '<path d="M4 21V4h10v17M14 9h6v12M7 8h2M7 12h2M7 16h2M17 13h1M17 17h1M2 21h20"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pin: '<path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  doc: '<path d="M6 2h9l4 4v16H6z"/><path d="M9 13l2 2 4-4"/>',
+  recycle: '<path d="M7 19H4l3-5M17 19h3l-3-5M9 5l3-3 3 3M8.5 13L12 7l3.5 6M6 19h12"/>',
+  apple: '<path d="M12 7c-2-2-7-1.5-7 4 0 5 3.5 10 7 8 3.5 2 7-3 7-8 0-5.5-5-6-7-4z"/><path d="M12 7c0-2 1-4 3-4"/>',
+  truck: '<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  check: '<path d="M6 12.5l4 4 8-9"/>',
+  leaf: '<path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z"/><path d="M4 20l8-8"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  hands: '<path d="M2 12l4-4 4 2 3-2 4 1 5 3M6 8l-4 4 6 6 2-1 2 1 2-1 2 1 4-4"/>',
+  link: '<path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  hash: '<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',
+};
+const I = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+const FLOGO = `<svg width="52" height="52" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7941d"/><stop offset="1" stop-color="#e2302a"/></linearGradient></defs><circle cx="20" cy="20" r="16" fill="none" stroke="url(#fg2)" stroke-width="5.5"/><path d="M15.5 28V12h10.5M15.5 20h8" stroke="#17502a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+const logos = { g: store.get('logoG', ''), f: store.get('logoF', '') };
+let REC = null, recs = [];
+function readLogo(input, k) {
+  input.addEventListener('change', () => { const f = input.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { logos[k] = r.result; store.set(k === 'g' ? 'logoG' : 'logoF', r.result); drawReport(); }; r.readAsDataURL(f); });
+}
+readLogo($('#logoG'), 'g'); readLogo($('#logoF'), 'f');
+
+function periodLabel(p, L) { const [y, m] = p.split('-'); return `${L.months[+m - 1]} ${y}`.replace(/^./, c => c.toUpperCase()); }
+function dateLabel(iso, L) { const [y, m, d] = iso.split('-'); return `${+d} ${L.months[+m - 1].slice(0, 3)} ${y}`; }
+function qrSvg(text) {
+  try { const q = qrcode(0, 'Q'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+  catch (e) { return `<div style="font-size:10px;word-break:break-all;color:#000">${esc(text)}</div>`; }
+}
+async function openReport(ref) {
+  await ledgerReady;
+  recs = await ledger.list().catch(() => []);
+  let rec = ref ? (recs.find(r => r.ref === ref) || await ledger.get(ref).catch(() => null)) : null;
+  if (!rec) rec = recs.find(r => r.ref === store.get('last', '')) || recs[0] || null;
+  if (rec && !rec.summary) rec = (await ledger.get(rec.ref).catch(() => null)) || rec;
+  if (rec && !recs.find(r => r.ref === rec.ref)) recs.unshift(rec);
+  REC = rec;
+  $('#repEmpty').hidden = !!rec; $('#repMain').hidden = !rec;
+  if (!rec) return;
+  $('#rRef').innerHTML = recs.map(r => `<option value="${esc(r.ref)}" ${r.ref === rec.ref ? 'selected' : ''}>${esc(r.ref)} · ${esc(r.period)}</option>`).join('');
+  const sum = rec.summary || {};
+  if (!sum.all) return;
+  $('#rScope').innerHTML = `<option value="all">${t('allCust')}</option>` +
+    Object.keys(sum.byCat || {}).sort().map(c => `<option value="cat:${esc(c)}">${t('cat')}: ${esc(c)}</option>`).join('') +
+    Object.keys(sum.bySite || {}).sort().map(c => `<option value="site:${esc(c)}">${t('site')}: ${esc(c)}</option>`).join('');
+  if (!$('#rClient').value) $('#rClient').value = rec.sample ? 'Example Hotel Group' : '';
+  drawReport(); fitSheet();
+}
+function scopeSummary() {
+  const v = $('#rScope').value || 'all', s = REC.summary || {};
+  if (v.startsWith('cat:')) return { s: s.byCat[v.slice(4)], label: v.slice(4) };
+  if (v.startsWith('site:')) return { s: s.bySite[v.slice(5)], label: v.slice(5) };
+  return { s: s.all, label: null };
+}
+function drawReport() {
+  if (!REC) return;
+  const L = R[$('#rLang').value || 'en'], rl = $('#rLang').value, { s, label } = scopeSummary();
+  if (!s) return;
+  const demo = REC.mode === 'mock', ev = s.evidence.map(e => L.evMap[e] || e);
+  const evText = (ev.length ? ev.join(', ') + ` ${L.and} ` : '') + L.timestamps;
+  const url = verifyUrl(REC.ref);
+  const status = REC.sample ? L.stSample : demo ? L.stDemo : L.stOk;
+  $('#sheet').innerHTML = `<div class="pad">
+   <div class="hd"><div class="flogo">${logos.f ? `<img src="${esc(logos.f)}" alt="Fedrok">` : FLOGO + 'FEDROK'}</div><div class="glogo">${logos.g ? `<img src="${esc(logos.g)}" alt="Greentsika">` : `<svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px;stroke:#2e8b3e;fill:none;stroke-width:2">${ic.leaf}</svg>greentsika`}</div></div>
+   <h1>${esc(L.title)}</h1><div class="sub">${esc(L.sub)}</div>
+   <div class="band">
+    <div>${I('building')}<span><b>${L.client}</b>${esc($('#rClient').value || '—')}</span></div>
+    <div>${I('cal')}<span><b>${L.period}</b>${esc(periodLabel(REC.period, L))}</span></div>
+    <div>${I('pin')}<span><b>${L.loc}</b>${esc($('#rLoc').value)}</span></div>
+    <div>${I('doc')}<span><b>${L.status}</b>${esc(status)}</span></div>
+   </div>
+   <div class="sec">${L.key} (${L.keyOrg})</div>
+   <div class="kpis">
+    <div class="kpi"><div class="t">${I('recycle')}${L.plastic}</div><div class="v">${fmt(s.kg.plastic, rl)} kg</div></div>
+    <div class="kpi"><div class="t">${I('apple')}${L.food}</div><div class="v">${fmt(s.kg.food, rl)} kg</div></div>
+    <div class="kpi"><div class="t">${I('truck')}${L.events}</div><div class="v">${fmt(s.events, rl)}</div></div>
+    <div class="kpi"><div class="t">${I('shield')}${L.disposal}</div><div class="v">${s.evidencePct}%</div></div>
+   </div>
+   ${label ? `<div class="scope">${esc(L.scopeLine(label, REC.rowCount, REC.ref))}</div>` : ''}
+   <div class="two">
+    <div><div class="sec">${L.shows}</div><div class="checks">${[L.sh1, L.sh2, L.sh3].map(x => `<div>${I('check')}<span>${x}</span></div>`).join('')}</div></div>
+    <div><div class="sec">${L.sum}</div><table class="ts">
+     <tr><td>${L.batches}</td><td>${fmt(s.events, rl)}</td></tr>
+     <tr><td>${L.range}</td><td>${esc(dateLabel(s.from, L))} ${L.to} ${esc(dateLabel(s.to, L))}</td></tr>
+     <tr><td>${L.sites}</td><td>${s.sites} · ${s.districts.length} ${rl === 'fr' ? 'quartier' : 'district'}${s.districts.length > 1 ? 's' : ''}</td></tr>
+     <tr><td>${L.total}</td><td>${fmt(s.totalKg, rl)} kg${s.kg.mixed ? ` (${L.mixed} ${fmt(s.kg.mixed, rl)} kg)` : ''}</td></tr>
+     <tr><td>${L.evidence}</td><td>${esc(evText)}</td></tr>
+     <tr><td>${L.format}</td><td>${L.formatV}</td></tr>
+    </table></div>
+   </div>
+   <div class="sec">${L.value}</div>
+   <div class="vals"><div>${I('leaf')}${L.v1}</div><div>${I('layers')}${L.v2}</div><div>${I('shield')}${L.v3}</div><div>${I('hands')}${L.v4}</div></div>
+  </div>
+  <div class="chain"><h3>${L.chain}</h3>
+   <div class="qr" title="${esc(L.scan)}">${qrSvg(url)}<div class="mark">${FLOGO.replace('width="52" height="52"', 'width="28" height="28"').replace('fg2', 'fg3').replace('url(#fg2)', 'url(#fg3)')}</div></div>
+   <ul>
+    <li>${I('link')}<b>${demo ? L.anchoredDemo : L.anchored}</b></li>
+    <li>${I('doc')}<span><b>${L.vref}</b> ${esc(REC.ref)}</span></li>
+    <li>${I('clock')}<span><b>${L.ts}</b> ${esc(utc(REC.timestamp, rl))}</span></li>
+    <li>${I('hash')}<span><b>${L.fp}</b> <span class="h">${esc(REC.root)}</span></span></li>
+    <li>${I('layers')}<b>${L.off}</b></li>
+   </ul><div class="arc"></div></div>
+  <div class="disc">${L.disc}${REC.sample ? ' ' + L.discSample : ''}</div>`;
+  fitSheet();
+}
+function fitSheet() {
+  const box = $('#sheetBox'), sh = $('#sheet'); if (!box.clientWidth) return;
+  const k = Math.min(1, box.clientWidth / 794); sh.style.transform = `scale(${k})`; box.style.height = sh.offsetHeight * k + 'px';
+}
+const sheetRO = new ResizeObserver(fitSheet); sheetRO.observe($('#sheetBox'));
+['rScope', 'rLang'].forEach(id => $('#' + id).addEventListener('change', drawReport));
+['rClient', 'rLoc'].forEach(id => $('#' + id).addEventListener('input', drawReport));
+$('#rRef').addEventListener('change', e => { location.hash = 'report-' + e.target.value.toLowerCase(); });
+$('#rLang').value = lang;
+$('#copyLink').addEventListener('click', async () => {
+  const u = verifyUrl(REC.ref);
+  try { await navigator.clipboard.writeText(u); $('#repMsg').innerHTML = `<div class="msg ok">${esc(t('copied'))}</div>`; }
+  catch (e) { $('#repMsg').innerHTML = `<div class="msg info">${esc(t('copyFail'))}<code>${esc(u)}</code></div>`; }
+});
+let pdfLibs = null;
+$('#pdfBtn').addEventListener('click', async () => {
+  const m = $('#repMsg'); m.innerHTML = `<div class="msg info">${esc(t('pdfMaking'))}</div>`;
+  try {
+    pdfLibs = pdfLibs || Promise.all([
+      loadScript(['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js']),
+      loadScript(['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'])]);
+    await pdfLibs;
+    const sh = $('#sheet'), tf = sh.style.transform; sh.style.transform = 'none';
+    const H = sh.offsetHeight, canvas = await html2canvas(sh, { scale: 2, backgroundColor: '#ffffff', useCORS: true, width: 794, height: H, windowWidth: 1200 });
+    sh.style.transform = tf;
+    const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    const ph = Math.min(297, 210 * H / 794), pw = ph * 794 / H, px = (210 - pw) / 2;
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', px, 0, pw, ph);
+    pdf.setProperties({ title: `${R[$('#rLang').value].title} ${REC.ref}`, subject: verifyUrl(REC.ref) });
+    const ok = await save(`${REC.ref}_${$('#rLang').value}.pdf`, pdf.output('blob'), m);
+    if (ok) m.innerHTML = `<div class="msg ok">${esc(t('pdfDone'))}</div>`; else if (!m.textContent.trim() || m.textContent === t('pdfMaking')) m.innerHTML = '';
+  } catch (e) { m.innerHTML = `<div class="msg bad">${esc(e.message || String(e))}</div>`; }
+});
+
+// ---------- verify ----------
+let VREC = null;
+async function openVerify(ref) {
+  $('#vRef').value = ref || '';
+  const out = $('#vOut');
+  if (!ref) { out.innerHTML = ''; return; }
+  out.innerHTML = `<p class="muted">${t('loading')}</p>`;
+  await ledgerReady;
+  const r = VREC = await ledger.get(ref).catch(() => null);
+  if (!r) { out.innerHTML = `<div class="status bad"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><div><div class="big">${esc(t('notFound'))}</div><div>${esc(ref)}</div></div></div><p>${esc(t('notFoundText'))}</p>`; return; }
+  const s = (r.summary && r.summary.all) || null;
+  out.innerHTML = `<div class="status ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic.shield}</svg><div><div class="big">${esc(t('anchoredOk'))}</div><div>${esc(r.ref)}</div></div></div>
+  <div class="grid2">
+   <div class="card"><dl class="kv">
+    <dt>${t('ref')}</dt><dd>${esc(r.ref)}</dd><dt>${t('time')}</dt><dd>${esc(utc(r.timestamp, lang))}</dd>
+    <dt>${t('root')}</dt><dd class="hash">${esc(r.root)}</dd><dt>${t('rows')}</dt><dd>${esc(r.rowCount)}</dd>
+    <dt>${t('periodL')}</dt><dd>${esc(r.period)}</dd><dt>${t('issuer')}</dt><dd>${esc(r.issuer || 'Greentsika')}${r.sample ? ' · ' + t('sampleData') : ''}</dd>
+    <dt>${t('network')}</dt><dd>${esc(r.network || '')}${r.mode === 'mock' && !/simul/i.test(r.network || '') ? ' (' + t('simulated') + ')' : ''}</dd>
+    <dt>${t('tx')}</dt><dd class="hash">${esc(r.txHash || '')}</dd><dt>${t('block')}</dt><dd>${esc(r.block || '')}</dd>
+   </dl>
+   ${s ? `<h3 style="margin-top:16px">${t('publicTotals')}</h3><dl class="kv" style="margin-top:8px"><dt>Plastic / plastique</dt><dd>${fmt(s.kg.plastic, lang)} kg</dd><dt>Food / organique</dt><dd>${fmt(s.kg.food, lang)} kg</dd>${s.kg.mixed ? `<dt>Mixed / mixte</dt><dd>${fmt(s.kg.mixed, lang)} kg</dd>` : ''}<dt>${esc(R[lang].events)}</dt><dd>${fmt(s.events, lang)}</dd><dt>${esc(R[lang].disposal)}</dt><dd>${s.evidencePct}%</dd></dl>` : ''}
+   <p class="muted" style="margin-bottom:0">${t('privacyNote')}</p></div>
+   <div class="card"><h3>${t('checkFile')}</h3><p class="muted">${t('checkFileText')}</p>
+    <label class="drop" id="vDrop" for="vFile" tabindex="0" style="padding:22px"><strong data-t="dropTitle">${t('dropTitle')}</strong></label><input type="file" id="vFile" accept=".csv,.xlsx,.xls,text/csv" hidden>
+    ${r.root === sampleRoots.nov ? `<button type="button" id="vTamper" style="margin-top:12px">${t('tryTampered')}</button>` : ''}
+    <div id="vRes"></div></div>
+  </div>`;
+  const vf = $('#vFile'), vd = $('#vDrop');
+  vf.addEventListener('change', async e => { const f = e.target.files[0]; if (f) { try { checkAgainst(await readFile(f), f.name); } catch (er) { $('#vRes').innerHTML = `<div class="msg bad">${esc(t('fileErr') + er.message)}</div>`; } } e.target.value = ''; });
+  vd.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vf.click(); } });
+  ['dragenter', 'dragover'].forEach(ev => vd.addEventListener(ev, e => { e.preventDefault(); vd.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => vd.addEventListener(ev, e => { e.preventDefault(); vd.classList.remove('over'); }));
+  vd.addEventListener('drop', async e => { const f = e.dataTransfer.files[0]; if (f) checkAgainst(await readFile(f), f.name); });
+  const tb = $('#vTamper'); if (tb) tb.addEventListener('click', () => {
+    const p = C.parseCSV(SAMPLES.nov); const row = p.rows[25]; row.poids_kg = (parseFloat(row.poids_kg) + 10).toFixed(1);
+    checkAgainst(p, null, t('tampered') + row.id_collecte);
+  });
+}
+async function checkAgainst(parsed, name, note) {
+  const saved = store.get('map', {}), auto = C.autoMap(parsed.headers), map = {};
+  for (const f of C.FIELDS) map[f.key] = saved[f.key] && parsed.headers.includes(saved[f.key]) ? saved[f.key] : auto[f.key];
+  const v = C.validate(parsed.rows, map), h = await C.hashDataset(v.accepted);
+  const ok = h.root === VREC.root, d = VREC.leaves ? C.diffLeaves(VREC.leaves, h.leaves) : null;
+  const list = (k, a) => a.length ? `<div><strong>${t(k)}:</strong> ${esc(a.slice(0, 12).join(', '))}${a.length > 12 ? ' …+' + (a.length - 12) : ''}</div>` : '';
+  $('#vRes').innerHTML = `${note ? `<p class="muted">${esc(note)}</p>` : name ? `<p class="muted">${esc(name)}</p>` : ''}
+   <div class="status ${ok ? 'ok' : 'bad'}" style="margin:12px 0 0"><div><div style="font:700 20px Outfit,sans-serif">${esc(t(ok ? 'match' : 'noMatch'))}</div><div class="hash" style="color:#fff">${esc(h.root)}</div></div></div>
+   ${!ok && d ? `<div class="msg bad">${list('changedRows', d.changed)}${list('missingRows', d.missing)}${list('extraRows', d.extra)}</div>` : ''}`;
+}
+$('#vForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#vRef').value.trim(); if (v) location.hash = 'verify-' + v.toLowerCase().replace(/[^a-z0-9-]/g, ''); });
+
+// ---------- ledger view ----------
+async function openLedger() {
+  await ledgerReady;
+  $('#ledNote').textContent = ledger.kind === 'http' ? '' : (ledger.kind === 'db' ? t('modeDb') : ledger.kind === 'static' ? t('modeStatic') : t('modeLocal'));
+  const rs = await ledger.list().catch(() => []);
+  $('#ledTable tbody').innerHTML = rs.length ? rs.map(r => `<tr><td><a href="#verify-${esc(r.ref.toLowerCase())}">${esc(r.ref)}</a>${r.sample ? ` <span class="pill">${t('sampleData')}</span>` : ''}</td><td>${esc(r.period)}</td><td>${esc(r.rowCount)}</td><td>${esc(new Date(r.timestamp).toISOString().replace('T', ' ').slice(0, 16))}</td><td class="hash">${esc(short(r.root))}</td><td><a href="#report-${esc(r.ref.toLowerCase())}">${t('navReport')}</a></td></tr>`).join('') : `<tr><td colspan="6" class="muted">${t('ledgerEmpty')}</td></tr>`;
+}
+
+// ---------- routing ----------
+function route() {
+  const h = location.hash.slice(1);
+  const [v, ...rest] = h.split('-'); const arg = rest.join('-').toUpperCase();
+  const view = ['upload', 'report', 'verify', 'ledger'].includes(v) ? v : 'upload';
+  $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + view));
+  $$('nav.tabs a').forEach(a => a.dataset.v === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#hero').hidden = view !== 'upload';
+  if (view === 'report') openReport(arg);
+  if (view === 'verify') openVerify(arg);
+  if (view === 'ledger') openLedger();
+  if (view === 'upload' && !S.raw.length) step(1);
+}
+addEventListener('hashchange', route);
+
+const sampleRoots = {};
+(async () => {
+  for (const k of ['nov', 'dec']) { const p = C.parseCSV(SAMPLES[k]); const m = C.autoMap(p.headers); sampleRoots[k] = (await C.hashDataset(C.validate(p.rows, m).accepted)).root; }
+  if (location.hash.startsWith('#verify-')) route();
+})();
+applyLang();
+}
+</script>
+</body>
+</html>

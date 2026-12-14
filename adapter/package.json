@@ -1,0 +1,16 @@
+{
+  "name": "fedrok-anchor-service",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fedrok data anchoring: demo page, mock ledger and Hyperledger Besu adapter",
+  "scripts": {
+    "start": "node server.js",
+    "compile": "node scripts/compile.js",
+    "deploy": "node scripts/deploy.js",
+    "anchor-file": "node scripts/anchor-file.js",
+    "test": "node scripts/test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ethers": "6.13.4" },
+  "devDependencies": { "solc": "0.8.26", "ganache": "7.9.2" }
+}

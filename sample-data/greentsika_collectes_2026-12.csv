@@ -1,0 +1,203 @@
+id_collecte,date_heure,type_dechet,poids_kg,code_client,nom_client,categorie_client,quartier,gps,site_destination,preuve_elimination,collecteur,remorque
+GTS-202612-0001,2026-12-01 09:20,organique,54.0,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34387,43.67875",Plateforme de compostage (Toliara),GPS,COL-12,REM-1
+GTS-202612-0002,2026-12-01 07:10,plastique,50.3,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34885,43.67478",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0003,2026-12-01 07:10,organique,45.7,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34694,43.67320",Plateforme de compostage (Toliara),GPS,COL-11,REM-3
+GTS-202612-0004,2026-12-01 11:00,plastique,33.6,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36958,43.66503",Centre de tri (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0005,2026-12-01 09:00,organique,39.4,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36924,43.66333",Plateforme de compostage (Toliara),confirmation site,COL-12,REM-2
+GTS-202612-0006,2026-12-01 07:00,plastique,96.6,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32898,43.68344",Centre de tri (Toliara),,COL-07,REM-1
+GTS-202612-0007,2026-12-01 07:10,organique,40.7,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32749,43.68088",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-2
+GTS-202612-0008,2026-12-02 06:50,plastique,88.0,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.36073,43.66486",Centre de tri (Toliara),GPS,COL-11,REM-1
+GTS-202612-0009,2026-12-02 07:20,organique,69.7,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35913,43.66438",Plateforme de compostage (Toliara),confirmation site,COL-12,REM-1
+GTS-202612-0010,2026-12-02 08:10,plastique,58.9,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32958,43.68211",Centre de tri (Toliara),confirmation site,COL-12,REM-3
+GTS-202612-0011,2026-12-02 07:50,organique,53.7,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32933,43.68349",Plateforme de compostage (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0012,2026-12-03 06:30,organique,65.3,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35916,43.66517",Plateforme de compostage (Toliara),GPS,COL-11,REM-3
+GTS-202612-0013,2026-12-03 07:00,plastique,54.9,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34771,43.67509",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0014,2026-12-03 07:30,organique,47.4,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34982,43.67467",Plateforme de compostage (Toliara),GPS,COL-07,REM-1
+GTS-202612-0015,2026-12-04 11:45,organique,78.2,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.36074,43.66362",Plateforme de compostage (Toliara),GPS,COL-15,REM-1
+GTS-202612-0016,2026-12-04 08:10,plastique,75.8,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.35842,43.66353",Centre de tri (Toliara),confirmation site,COL-11,REM-3
+GTS-202612-0017,2026-12-04 07:40,organique,50.9,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36155,43.66536",Plateforme de compostage (Toliara),photo+GPS,COL-15,REM-2
+GTS-202612-0018,2026-12-04 11:45,plastique,72.5,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34401,43.67786",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0019,2026-12-04 09:40,organique,39.2,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34357,43.67678",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0020,2026-12-04 11:30,plastique,43.5,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37024,43.66649",Centre de tri (Toliara),confirmation site,COL-11,REM-1
+GTS-202612-0021,2026-12-04 11:45,organique,24.1,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37015,43.66547",Plateforme de compostage (Toliara),GPS,COL-15,REM-2
+GTS-202612-0022,2026-12-04 07:20,plastique,59.7,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32716,43.68044",Centre de tri (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0023,2026-12-04 08:20,organique,49.5,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32750,43.68344",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0024,2026-12-05 09:20,plastique,69.6,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35151,43.67031",Centre de tri (Toliara),GPS,COL-15,REM-3
+GTS-202612-0025,2026-12-05 09:45,organique,58.7,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.34973,43.66831",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0026,2026-12-05 10:45,organique,50.4,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34705,43.67300",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-1
+GTS-202612-0027,2026-12-05 06:20,plastique,59.6,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37168,43.66575",Centre de tri (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0028,2026-12-05 07:50,organique,39.3,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36877,43.66469",Plateforme de compostage (Toliara),confirmation site,COL-11,REM-2
+GTS-202612-0029,2026-12-05 11:40,plastique,65.6,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32993,43.68049",Centre de tri (Toliara),photo+GPS,COL-12,REM-1
+GTS-202612-0030,2026-12-05 09:40,organique,27.2,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32720,43.68303",Plateforme de compostage (Toliara),GPS,COL-15,REM-2
+GTS-202612-0031,2026-12-05 07:50,plastique,86.3,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32752,43.68101",Centre de tri (Toliara),photo+GPS,COL-07,REM-3
+GTS-202612-0032,2026-12-05 08:15,organique,66.5,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32812,43.68231",Plateforme de compostage (Toliara),confirmation site,COL-12,REM-2
+GTS-202612-0033,2026-12-07 08:40,plastique,63.0,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34844,43.67493",Centre de tri (Toliara),confirmation site,COL-12,REM-3
+GTS-202612-0034,2026-12-07 08:10,organique,24.4,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34756,43.67360",Plateforme de compostage (Toliara),photo+GPS,COL-15,REM-1
+GTS-202612-0035,2026-12-07 11:20,plastique,38.4,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32975,43.68110",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0036,2026-12-07 07:50,organique,33.6,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32893,43.68186",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0037,2026-12-08 11:30,plastique,46.7,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36064,43.66737",Centre de tri (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0038,2026-12-08 09:00,organique,53.1,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36163,43.66531",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0039,2026-12-08 09:30,plastique,70.6,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35089,43.67193",Centre de tri (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0040,2026-12-08 10:40,organique,91.7,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35016,43.66870",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0041,2026-12-08 06:50,plastique,106.2,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34363,43.67684",Centre de tri (Toliara),photo+GPS,COL-15,REM-2
+GTS-202612-0042,2026-12-08 10:50,plastique,30.1,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36955,43.66637",Centre de tri (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0043,2026-12-08 11:30,plastique,14.6,ECO-02,École exemple 2,École,Andabizy,"-23.35404,43.68218",Centre de tri (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0044,2026-12-08 11:30,plastique,20.5,BUR-02,Bureau exemple 2,Bureau,Sanfil,"-23.34471,43.67872",Centre de tri (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0045,2026-12-08 10:15,mixte,10.1,BUR-02,Bureau exemple 2,Bureau,Sanfil,"-23.34539,43.67941",Décharge municipale de Toliara,photo+GPS,COL-15,REM-1
+GTS-202612-0046,2026-12-09 07:30,plastique,92.3,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35920,43.66464",Centre de tri (Toliara),GPS,COL-11,REM-1
+GTS-202612-0047,2026-12-09 08:40,organique,91.7,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.36103,43.66595",Plateforme de compostage (Toliara),confirmation site,COL-12,REM-1
+GTS-202612-0048,2026-12-09 06:40,plastique,39.8,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32954,43.68218",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0049,2026-12-09 07:45,organique,25.2,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32653,43.68395",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-2
+GTS-202612-0050,2026-12-10 07:10,plastique,105.8,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35890,43.66618",Centre de tri (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0051,2026-12-10 09:40,organique,68.9,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35826,43.66688",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0052,2026-12-10 09:20,plastique,58.6,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35260,43.67070",Centre de tri (Toliara),GPS,COL-07,REM-2
+GTS-202612-0053,2026-12-10 07:15,organique,90.4,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35070,43.66878",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0054,2026-12-10 09:15,plastique,56.6,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.35026,43.67185",Centre de tri (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0055,2026-12-10 07:30,organique,56.3,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34883,43.67388",Plateforme de compostage (Toliara),confirmation site,COL-12,REM-1
+GTS-202612-0056,2026-12-10 10:00,plastique,64.1,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37009,43.66317",Centre de tri (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0057,2026-12-10 07:00,organique,52.6,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36911,43.66307",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0058,2026-12-10 11:10,plastique,44.8,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32846,43.68317",Centre de tri (Toliara),photo+GPS,COL-15,REM-1
+GTS-202612-0059,2026-12-10 06:15,organique,56.6,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.33007,43.68004",Plateforme de compostage (Toliara),confirmation site,COL-12,REM-2
+GTS-202612-0060,2026-12-10 10:10,plastique,16.5,ECO-02,École exemple 2,École,Andabizy,"-23.35449,43.68304",Centre de tri (Toliara),GPS,COL-12,REM-2
+GTS-202612-0061,2026-12-10 06:40,mixte,33.0,ECO-02,École exemple 2,École,Andabizy,"-23.35691,43.68408",Décharge municipale de Toliara,confirmation site,COL-15,REM-2
+GTS-202612-0062,2026-12-10 09:50,plastique,10.4,BUR-02,Bureau exemple 2,Bureau,Sanfil,"-23.34338,43.67955",Centre de tri (Toliara),GPS,COL-15,REM-3
+GTS-202612-0063,2026-12-11 09:30,plastique,102.1,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35110,43.67205",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0064,2026-12-11 11:15,organique,70.4,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.34961,43.67141",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0065,2026-12-11 08:40,plastique,69.0,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34473,43.67653",Centre de tri (Toliara),confirmation site,COL-11,REM-1
+GTS-202612-0066,2026-12-11 11:00,organique,50.1,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34315,43.67701",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-2
+GTS-202612-0067,2026-12-11 10:10,plastique,66.2,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37144,43.66332",Centre de tri (Toliara),confirmation site,COL-15,REM-1
+GTS-202612-0068,2026-12-11 07:15,plastique,44.3,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32928,43.68302",Centre de tri (Toliara),photo+GPS,COL-15,REM-1
+GTS-202612-0069,2026-12-11 06:40,plastique,73.0,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32706,43.68016",Centre de tri (Toliara),photo+GPS,COL-07,REM-2
+GTS-202612-0070,2026-12-11 10:30,organique,93.5,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32791,43.68193",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0071,2026-12-12 09:40,plastique,45.5,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36151,43.66739",Centre de tri (Toliara),confirmation site,COL-07,REM-1
+GTS-202612-0072,2026-12-12 10:45,plastique,56.5,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.34981,43.67214",Centre de tri (Toliara),GPS,COL-11,REM-1
+GTS-202612-0073,2026-12-12 10:50,organique,89.5,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35203,43.66889",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-3
+GTS-202612-0074,2026-12-12 08:45,plastique,98.2,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34385,43.67791",Centre de tri (Toliara),GPS,COL-15,REM-3
+GTS-202612-0075,2026-12-12 06:00,plastique,48.2,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37122,43.66378",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0076,2026-12-12 06:50,organique,38.0,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36842,43.66674",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-1
+GTS-202612-0077,2026-12-12 08:45,plastique,25.8,ECO-01,École exemple 1,École,Tsianaloka,"-23.33677,43.67514",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0078,2026-12-12 09:20,mixte,22.9,ECO-01,École exemple 1,École,Tsianaloka,"-23.33595,43.67491",Décharge municipale de Toliara,photo+GPS,COL-11,REM-2
+GTS-202612-0079,2026-12-14 09:50,plastique,54.8,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34562,43.67988",Centre de tri (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0080,2026-12-14 10:15,organique,62.4,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34575,43.67998",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0081,2026-12-14 11:50,organique,51.7,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34787,43.67394",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-3
+GTS-202612-0082,2026-12-14 10:50,plastique,52.2,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32979,43.68326",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0083,2026-12-14 09:20,organique,35.4,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32686,43.68317",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-1
+GTS-202612-0084,2026-12-14 08:15,plastique,21.0,ECO-02,École exemple 2,École,Andabizy,"-23.35774,43.68431",Centre de tri (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0085,2026-12-14 06:10,mixte,19.4,ECO-02,École exemple 2,École,Andabizy,"-23.35693,43.68322",Décharge municipale de Toliara,photo+GPS,COL-12,REM-2
+GTS-202612-0086,2026-12-14 10:20,plastique,57.6,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32944,43.68116",Centre de tri (Toliara),confirmation site,COL-15,REM-1
+GTS-202612-0087,2026-12-14 10:20,organique,88.3,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32843,43.68092",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-1
+GTS-202612-0088,2026-12-15 08:50,plastique,58.7,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34792,43.67390",Centre de tri (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0089,2026-12-15 09:45,organique,51.1,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34924,43.67380",Plateforme de compostage (Toliara),GPS,COL-12,REM-3
+GTS-202612-0090,2026-12-16 07:45,plastique,79.6,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35961,43.66663",Centre de tri (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0091,2026-12-16 06:45,organique,56.5,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.36132,43.66709",Plateforme de compostage (Toliara),confirmation site,COL-15,REM-1
+GTS-202612-0092,2026-12-16 09:50,plastique,82.7,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36118,43.66391",Centre de tri (Toliara),GPS,COL-15,REM-2
+GTS-202612-0093,2026-12-16 11:20,organique,58.6,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36013,43.66586",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-1
+GTS-202612-0094,2026-12-16 10:15,organique,40.1,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35142,43.67167",Plateforme de compostage (Toliara),GPS,COL-11,REM-1
+GTS-202612-0095,2026-12-16 10:10,plastique,84.3,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32667,43.68302",Centre de tri (Toliara),GPS,COL-12,REM-3
+GTS-202612-0096,2026-12-17 07:30,plastique,62.3,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32777,43.68307",Centre de tri (Toliara),,COL-07,REM-2
+GTS-202612-0097,2026-12-17 06:40,organique,29.4,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32772,43.68359",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0098,2026-12-17 07:00,plastique,62.0,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32840,43.68324",Centre de tri (Toliara),GPS,COL-15,REM-3
+GTS-202612-0099,2026-12-17 08:40,organique,90.3,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32800,43.68260",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-2
+GTS-202612-0100,2026-12-18 10:30,plastique,60.1,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36157,43.66481",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0101,2026-12-18 06:45,organique,60.1,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36074,43.66618",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-3
+GTS-202612-0102,2026-12-18 11:10,plastique,80.6,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35129,43.66989",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0103,2026-12-18 08:10,plastique,23.8,ECO-01,École exemple 1,École,Tsianaloka,"-23.33896,43.67465",Centre de tri (Toliara),confirmation site,COL-12,REM-2
+GTS-202612-0104,2026-12-18 08:20,mixte,30.7,ECO-01,École exemple 1,École,Tsianaloka,"-23.33676,43.67376",Décharge municipale de Toliara,photo+GPS,COL-15,REM-3
+GTS-202612-0105,2026-12-19 06:10,plastique,101.4,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35129,43.67125",Centre de tri (Toliara),,COL-12,REM-3
+GTS-202612-0106,2026-12-19 06:15,organique,57.2,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35140,43.66884",Plateforme de compostage (Toliara),confirmation site,COL-15,REM-2
+GTS-202612-0107,2026-12-19 06:20,organique,43.8,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.35061,43.67303",Plateforme de compostage (Toliara),confirmation site,COL-15,REM-3
+GTS-202612-0108,2026-12-19 09:40,plastique,31.5,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37076,43.66651",Centre de tri (Toliara),photo+GPS,COL-12,REM-1
+GTS-202612-0109,2026-12-19 10:30,organique,29.8,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36974,43.66568",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0110,2026-12-19 06:10,plastique,18.3,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.35269,43.67213",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0111,2026-12-19 07:30,mixte,18.5,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.35235,43.67133",Décharge municipale de Toliara,photo+GPS,COL-11,REM-3
+GTS-202612-0112,2026-12-21 07:50,plastique,71.6,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34302,43.67794",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0113,2026-12-21 06:30,organique,44.6,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34360,43.67835",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0114,2026-12-21 10:30,plastique,41.2,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36843,43.66681",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0115,2026-12-21 10:45,organique,28.0,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36865,43.66676",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0116,2026-12-21 07:00,plastique,32.3,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32924,43.68220",Centre de tri (Toliara),confirmation site,COL-11,REM-2
+GTS-202612-0117,2026-12-21 09:15,organique,36.8,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32946,43.68204",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-1
+GTS-202612-0118,2026-12-21 06:50,plastique,24.6,ECO-02,École exemple 2,École,Andabizy,"-23.35469,43.68254",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0119,2026-12-21 06:40,mixte,22.0,ECO-02,École exemple 2,École,Andabizy,"-23.35761,43.68224",Décharge municipale de Toliara,GPS,COL-11,REM-2
+GTS-202612-0120,2026-12-21 09:30,plastique,9.0,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.35090,43.66869",Centre de tri (Toliara),GPS,COL-11,REM-1
+GTS-202612-0121,2026-12-22 07:40,plastique,57.5,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35197,43.66829",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0122,2026-12-22 08:15,organique,59.6,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35023,43.66881",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0123,2026-12-22 08:10,plastique,88.7,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34470,43.67934",Centre de tri (Toliara),photo+GPS,COL-07,REM-2
+GTS-202612-0124,2026-12-22 10:50,organique,84.2,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34583,43.67887",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-2
+GTS-202612-0125,2026-12-22 06:30,plastique,39.4,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34760,43.67411",Centre de tri (Toliara),GPS,COL-11,REM-1
+GTS-202612-0126,2026-12-22 10:10,organique,51.5,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34794,43.67335",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0127,2026-12-22 08:45,plastique,54.5,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32704,43.68382",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0128,2026-12-22 10:50,plastique,31.6,ECO-01,École exemple 1,École,Tsianaloka,"-23.33866,43.67617",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0129,2026-12-22 10:30,mixte,28.7,ECO-01,École exemple 1,École,Tsianaloka,"-23.33549,43.67396",Décharge municipale de Toliara,photo+GPS,COL-15,REM-3
+GTS-202612-0130,2026-12-22 09:00,plastique,77.2,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32979,43.68266",Centre de tri (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0131,2026-12-22 06:00,organique,38.8,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32669,43.68353",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-1
+GTS-202612-0132,2026-12-23 08:10,plastique,55.4,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35973,43.66422",Centre de tri (Toliara),photo+GPS,COL-15,REM-2
+GTS-202612-0133,2026-12-23 10:50,organique,50.3,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.35878,43.66465",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0134,2026-12-23 06:20,plastique,67.2,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.35854,43.66490",Centre de tri (Toliara),GPS,COL-11,REM-1
+GTS-202612-0135,2026-12-23 08:30,organique,50.9,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.35931,43.66459",Plateforme de compostage (Toliara),GPS,COL-12,REM-2
+GTS-202612-0136,2026-12-23 10:00,plastique,92.7,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.34986,43.67006",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0137,2026-12-23 10:30,organique,93.8,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35310,43.66964",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0138,2026-12-23 10:20,plastique,46.6,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34808,43.67193",Centre de tri (Toliara),GPS,COL-07,REM-1
+GTS-202612-0139,2026-12-23 08:30,organique,23.9,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34956,43.67420",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0140,2026-12-23 09:15,plastique,37.9,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32917,43.68088",Centre de tri (Toliara),photo+GPS,COL-15,REM-2
+GTS-202612-0141,2026-12-23 07:20,organique,46.0,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32757,43.68214",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-1
+GTS-202612-0142,2026-12-24 09:15,organique,46.9,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34535,43.67873",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-3
+GTS-202612-0143,2026-12-24 06:40,plastique,46.0,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.35043,43.67523",Centre de tri (Toliara),confirmation site,COL-07,REM-3
+GTS-202612-0144,2026-12-24 07:20,organique,54.4,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34981,43.67533",Plateforme de compostage (Toliara),,COL-11,REM-2
+GTS-202612-0145,2026-12-24 06:50,plastique,55.1,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37003,43.66560",Centre de tri (Toliara),GPS,COL-12,REM-3
+GTS-202612-0146,2026-12-24 06:00,organique,50.7,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36923,43.66468",Plateforme de compostage (Toliara),confirmation site,COL-15,REM-1
+GTS-202612-0147,2026-12-24 10:50,plastique,50.5,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32892,43.68013",Centre de tri (Toliara),photo+GPS,COL-12,REM-1
+GTS-202612-0148,2026-12-24 11:20,mixte,15.3,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.35068,43.67184",Décharge municipale de Toliara,photo+GPS,COL-11,REM-3
+GTS-202612-0149,2026-12-25 11:45,organique,51.9,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.36214,43.66646",Plateforme de compostage (Toliara),photo+GPS,COL-15,REM-1
+GTS-202612-0150,2026-12-25 07:45,plastique,84.8,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.35872,43.66723",Centre de tri (Toliara),,COL-07,REM-2
+GTS-202612-0151,2026-12-25 07:50,plastique,58.2,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35132,43.66972",Centre de tri (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0152,2026-12-25 06:20,organique,52.5,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.34987,43.66848",Plateforme de compostage (Toliara),GPS,COL-07,REM-3
+GTS-202612-0153,2026-12-25 06:40,plastique,78.9,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34349,43.67810",Centre de tri (Toliara),confirmation site,COL-12,REM-3
+GTS-202612-0154,2026-12-25 06:30,organique,43.5,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34467,43.67618",Plateforme de compostage (Toliara),GPS,COL-07,REM-2
+GTS-202612-0155,2026-12-25 11:20,plastique,56.6,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34690,43.67357",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0156,2026-12-25 08:50,organique,30.0,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.35059,43.67516",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0157,2026-12-25 08:50,organique,32.4,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36794,43.66432",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0158,2026-12-25 11:45,plastique,51.3,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32985,43.68312",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0159,2026-12-25 07:00,organique,54.8,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32991,43.68115",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-2
+GTS-202612-0160,2026-12-26 07:50,plastique,107.1,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.35954,43.66533",Centre de tri (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0161,2026-12-26 10:45,organique,80.3,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36078,43.66358",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0162,2026-12-26 10:20,plastique,56.5,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34568,43.67885",Centre de tri (Toliara),GPS,COL-12,REM-3
+GTS-202612-0163,2026-12-26 07:20,plastique,53.7,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36989,43.66401",Centre de tri (Toliara),confirmation site,COL-15,REM-2
+GTS-202612-0164,2026-12-26 09:50,organique,47.9,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37123,43.66411",Plateforme de compostage (Toliara),confirmation site,COL-07,REM-1
+GTS-202612-0165,2026-12-26 06:20,organique,40.1,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32980,43.68192",Plateforme de compostage (Toliara),,COL-11,REM-2
+GTS-202612-0166,2026-12-26 07:30,plastique,13.2,ECO-01,École exemple 1,École,Tsianaloka,"-23.33623,43.67610",Centre de tri (Toliara),photo+GPS,COL-07,REM-3
+GTS-202612-0167,2026-12-26 11:40,plastique,17.1,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.34950,43.66832",Centre de tri (Toliara),photo+GPS,COL-07,REM-1
+GTS-202612-0168,2026-12-26 07:00,mixte,10.9,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.35042,43.67079",Décharge municipale de Toliara,confirmation site,COL-12,REM-1
+GTS-202612-0169,2026-12-28 09:45,plastique,62.7,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.36170,43.66750",Centre de tri (Toliara),photo+GPS,COL-15,REM-3
+GTS-202612-0170,2026-12-28 06:10,organique,70.7,HOT-01,Hôtel exemple A,Hôtel,Mahavatse,"-23.36140,43.66398",Plateforme de compostage (Toliara),confirmation site,COL-11,REM-3
+GTS-202612-0171,2026-12-28 10:30,plastique,49.4,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.34976,43.67040",Centre de tri (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0172,2026-12-28 08:30,organique,81.8,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35247,43.67117",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0173,2026-12-28 07:50,organique,36.7,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34734,43.67463",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0174,2026-12-28 11:30,plastique,28.3,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.37011,43.66341",Centre de tri (Toliara),confirmation site,COL-11,REM-3
+GTS-202612-0175,2026-12-28 10:15,plastique,66.5,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32962,43.68155",Centre de tri (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0176,2026-12-28 06:40,organique,37.3,RES-03,Restaurant exemple 3,Restaurant,Ankiembe,"-23.32715,43.68116",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0177,2026-12-28 10:00,plastique,17.4,ECO-01,École exemple 1,École,Tsianaloka,"-23.33848,43.67343",Centre de tri (Toliara),photo+GPS,COL-15,REM-2
+GTS-202612-0178,2026-12-28 11:10,mixte,16.0,ECO-01,École exemple 1,École,Tsianaloka,"-23.33821,43.67484",Décharge municipale de Toliara,confirmation site,COL-11,REM-2
+GTS-202612-0179,2026-12-29 09:10,plastique,51.3,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34217,43.67837",Centre de tri (Toliara),GPS,COL-12,REM-3
+GTS-202612-0180,2026-12-29 11:40,organique,80.1,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34375,43.67774",Plateforme de compostage (Toliara),photo+GPS,COL-07,REM-3
+GTS-202612-0181,2026-12-29 07:15,plastique,62.1,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34798,43.67298",Centre de tri (Toliara),confirmation site,COL-15,REM-3
+GTS-202612-0182,2026-12-29 08:40,organique,32.9,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.35045,43.67266",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-3
+GTS-202612-0183,2026-12-29 09:20,plastique,19.9,ECO-01,École exemple 1,École,Tsianaloka,"-23.33635,43.67354",Centre de tri (Toliara),photo+GPS,COL-11,REM-3
+GTS-202612-0184,2026-12-29 08:20,mixte,16.5,ECO-01,École exemple 1,École,Tsianaloka,"-23.33815,43.67506",Décharge municipale de Toliara,photo+GPS,COL-11,REM-1
+GTS-202612-0185,2026-12-29 09:30,mixte,20.4,BUR-02,Bureau exemple 2,Bureau,Sanfil,"-23.34252,43.68007",Décharge municipale de Toliara,photo+GPS,COL-12,REM-1
+GTS-202612-0186,2026-12-29 09:00,plastique,58.8,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.33006,43.68165",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0187,2026-12-29 10:40,organique,74.2,HOT-05,Hôtel exemple E,Hôtel,Ankiembe,"-23.32810,43.68063",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-1
+GTS-202612-0188,2026-12-30 07:40,plastique,81.8,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34494,43.67989",Centre de tri (Toliara),photo+GPS,COL-07,REM-2
+GTS-202612-0189,2026-12-30 08:10,organique,90.5,HOT-04,Hôtel exemple D,Hôtel,Sanfil,"-23.34368,43.67786",Plateforme de compostage (Toliara),photo+GPS,COL-15,REM-1
+GTS-202612-0190,2026-12-30 10:00,plastique,58.5,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34784,43.67281",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0191,2026-12-30 11:50,organique,28.0,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.35073,43.67434",Plateforme de compostage (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0192,2026-12-30 11:30,plastique,42.2,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36973,43.66314",Centre de tri (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0193,2026-12-30 08:50,organique,44.9,RES-02,Restaurant exemple 2,Restaurant,Betania,"-23.36839,43.66609",Plateforme de compostage (Toliara),GPS,COL-11,REM-1
+GTS-202612-0194,2026-12-30 07:00,mixte,28.7,ECO-02,École exemple 2,École,Andabizy,"-23.35672,43.68215",Décharge municipale de Toliara,photo+GPS,COL-07,REM-1
+GTS-202612-0195,2026-12-30 07:45,plastique,11.1,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.34948,43.67078",Centre de tri (Toliara),GPS,COL-15,REM-2
+GTS-202612-0196,2026-12-30 10:15,mixte,11.3,BUR-01,Bureau exemple 1,Bureau,Besakoa,"-23.35182,43.67061",Décharge municipale de Toliara,photo+GPS,COL-11,REM-3
+GTS-202612-0197,2026-12-31 07:30,plastique,51.2,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.36207,43.66693",Centre de tri (Toliara),photo+GPS,COL-12,REM-2
+GTS-202612-0198,2026-12-31 10:00,organique,70.2,HOT-02,Hôtel exemple B,Hôtel,Mahavatse,"-23.35924,43.66664",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0199,2026-12-31 10:45,plastique,87.6,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35176,43.66980",Centre de tri (Toliara),photo+GPS,COL-15,REM-1
+GTS-202612-0200,2026-12-31 08:15,organique,76.7,HOT-03,Hôtel exemple C,Hôtel,Besakoa,"-23.35267,43.67090",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-1
+GTS-202612-0201,2026-12-31 07:10,plastique,62.4,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.35022,43.67229",Centre de tri (Toliara),photo+GPS,COL-11,REM-2
+GTS-202612-0202,2026-12-31 08:10,organique,37.6,RES-01,Restaurant exemple 1,Restaurant,Tanambao,"-23.34959,43.67515",Plateforme de compostage (Toliara),photo+GPS,COL-11,REM-2

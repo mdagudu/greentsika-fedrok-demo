@@ -18,5 +18,15 @@
   "sample": true,
   "network": "Fedrok demo ledger (simulated)",
   "mode": "mock"
+ },
+ {
+  "ref": "FDK-GTS-2026-11-002",
+  "period": "2026-11",
+  "rowCount": 208,
+  "timestamp": 1797257282495,
+  "root": "0xa6f19015370acb3d3b6d92ea2cc3dc9e99d5c66e856b97a44ac9812f826d1d3b",
+  "sample": false,
+  "network": "Fedrok demo ledger",
+  "mode": "mock"
  }
 ]

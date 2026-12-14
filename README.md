@@ -79,7 +79,12 @@ git add ../docs/ledger && git commit -m "Anchor December 2026" && git push
 ```
 
 Anchoring from the website itself also works, but the record stays in that browser
-until you download the ledger file it offers and commit it to `docs/ledger/`.
+until it is published. To publish it using only the GitHub website:
+
+1. On the report screen, click **Download ledger file**. You get a file such as `FDK-GTS-2026-11-002.json`.
+2. Open https://github.com/mdagudu/greentsika-fedrok-demo/tree/main/docs/ledger
+3. Click **Add file**, then **Upload files**, drag the file in, and click **Commit changes**.
+4. Wait about a minute for Pages to update. The QR code on the report then verifies on any phone.
 Once Fedrok runs the Node service against Besu, that service replaces the static ledger.
 
 ## Switch to Fedrok's Besu network
